@@ -3327,6 +3327,9 @@
 
 (use-package crm
     :config
+    (defun crm-separator ()
+        (or (get-text-property 0 'separator crm-separator)
+            ","))
     (defvar crm-separator-properties nil)
     (defun crm-separator-properties--add (_start _end _old-length)
         (when crm-separator-properties
