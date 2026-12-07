@@ -8845,7 +8845,7 @@
     (mpv-ipc-get socket property))
 
 
-(defconst music-directory "~/Music")
+(defvar music-directory "~/Music")
 (defun music--files (path)
     (let* ((names (directory-files path t "^[^.]" t))
            (files (mapcan 'music--files-recurse names)))
