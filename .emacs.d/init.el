@@ -212,7 +212,7 @@
 
 (defun require-final-newline-in-new-files ()
     (unless (file-exists-p buffer-file-name)
-        (setq-local require-final-newline t))
+        (setq-buffer-local require-final-newline t))
     nil)
 (add-hook 'find-file-hook 'require-final-newline-in-new-files)
 
@@ -3358,7 +3358,7 @@
             (completing-read-multiple &rest arguments)
         (minibuffer-with-setup-hook
             (lambda-let ((require-match (nth 3 arguments))) ()
-                (setq-local minibuffer--require-match require-match)
+                (setq-buffer-local minibuffer--require-match require-match)
                 (crm-separator-properties--add
                     (minibuffer-prompt-end)
                     (point-max)
@@ -4564,7 +4564,7 @@
         (concat " *undo-tree (" (buffer-name) ")*"))
     (defun independent-undo-tree ()
         (interactive)
-        (setq-local undo-tree-visualizer-buffer-name
+        (setq-buffer-local undo-tree-visualizer-buffer-name
             (independent-undo-tree-name))
         (prog1
             (call-interactively 'undo-tree-visualize)
@@ -5224,8 +5224,8 @@
         (use-local-map (make-sparse-keymap))
         (set-keymap-parent (current-local-map) eshell-mode-map)
         (local-set-key "\C-m" 'ignore)
-        (setq-local pop-to-command-buffer t)
-        (setq-local pop-to-command--callback callback)
+        (setq-buffer-local pop-to-command-buffer t)
+        (setq-buffer-local pop-to-command--callback callback)
         (setq default-directory directory)
         (end-of-buffer)
         (add-hook 'eshell-post-command-hook 'pop-to-command--done-eshell nil t)
@@ -5769,8 +5769,8 @@
             #'read-unicode--parse
             (minibuffer-with-setup-hook
                 (lambda ()
-                    (setq-local completion-ignore-case t)
-                    (setq-local orderless-smart-case nil))
+                    (setq-buffer-local completion-ignore-case t)
+                    (setq-buffer-local orderless-smart-case nil))
                 (completing-read-multiple
                     prompt
                     (read-unicode--candidates)))))
@@ -6753,7 +6753,7 @@
                 (setq directory nil)
                 (let ((name (buffer-name)))
                     (with-current-buffer (parent-buffer)
-                        (setq-local undo-tree-diff-buffer-name name)))
+                        (setq-buffer-local undo-tree-diff-buffer-name name)))
                 (when-let* ((window (get-buffer-window (parent-buffer))))
                     (select-window window)))))
     (defun hack-undo-tree-diff--finish (directory source-directory)
@@ -6854,7 +6854,7 @@
             (histdir-repl-mode))
         (pop-to-buffer buffer)
         (setq buffer-undo-list t)
-        (setq-local histdir histdir)
+        (setq-buffer-local histdir histdir)
         (unless (get-buffer-process (current-buffer))
             (setq default-directory directory)
             (let ((process-environment environment))
@@ -8574,7 +8574,8 @@
         (without-local-variable ('process-environment)
             (task--with-filtered-ls filter-regex
                 (reuse-independent-dired title denote-directory nil t)))
-        (setq-local revert-buffer-function (task--buffer-revert filter-regex))
+        (setq-buffer-local revert-buffer-function
+            (task--buffer-revert filter-regex))
         (dired-hide-details-mode 1)
         (denote-dired-mode 1)
         (dired-goto-first-file))
@@ -8619,14 +8620,14 @@
                (regex (string-replace "\\(?:" "\\(" regex))
                (title (concat "*Tasks (" (string-join tags ",") ")*")))
             (task--buffer title regex)
-            (setq-local task-list--tags tags)))
+            (setq-buffer-local task-list--tags tags)))
     (define-key space-search-map "h" 'task-tag-search)
     (defun task-datetime-search (datetime)
         (interactive (list (datetime-read "Task date+time: " nil t)))
         (let ((regex (concat " " datetime "[^ ]*$"))
               (title (format "*Tasks (%s)*" (datetime-expand datetime t))))
             (task--buffer title regex)
-            (setq-local task-list--datetime datetime)))
+            (setq-buffer-local task-list--datetime datetime)))
     (define-key space-search-map "a" 'task-datetime-search)
     (defun task-agenda (prefix-argument)
         (interactive "P")
@@ -8922,7 +8923,8 @@
         (setq buffer-read-only t)
         (setq default-directory music-directory)
         (music-mode)
-        (setq-local revert-buffer-function 'music--revert-buffer)
+        (setq-buffer-local revert-buffer-function
+            'music--revert-buffer)
         (setq process (make-process
                           :name "music"
                           :command music--command
