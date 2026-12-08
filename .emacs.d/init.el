@@ -376,6 +376,13 @@
         forms))
 
 
+(defmacro setq-buffer-local-1 (symbol value)
+    `(set-buffer-local-toplevel-value ',symbol ,value))
+
+(defmacro setq-buffer-local (&rest symbol-value-pairs)
+    `(apply-split setq-buffer-local-1 ,symbol-value-pairs 2))
+
+
 (defmacro setq-if-nil-1 (symbol value)
     `(if ,symbol
          ,symbol
