@@ -214,7 +214,8 @@
     (unless (file-exists-p buffer-file-name)
         (setq-buffer-local require-final-newline t))
     nil)
-(add-hook 'find-file-hook 'require-final-newline-in-new-files)
+(add-hook 'find-file-hook
+    #'require-final-newline-in-new-files)
 
 
 (define-key global-map [\C-tab] 'other-window)
