@@ -4786,6 +4786,7 @@
 
 (use-packages crm vertico
     :config
+    (setq crm-prompt "%p")
     (setq crm-separator "\x36E1CA\n")
     (put-text-property 0 1 'separator crm-separator crm-separator)
     (setq crm-separator-properties
