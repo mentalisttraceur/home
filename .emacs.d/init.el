@@ -4796,6 +4796,9 @@
     :config
     (setq crm-separator "\x36E1CA\n")
     (put-text-property 0 1 'separator crm-separator crm-separator)
+    (put-text-property 0 1
+        'description (propertize "," 'face 'escape-glyph)
+        crm-separator)
     (setq crm-separator-properties
           '((0 1 (display "," face escape-glyph))))
     (defun vrm-current-element ()
