@@ -7655,8 +7655,7 @@
     :ensure t
     :config
     (defun fixed-with-editor-return (with-editor-return cancel)
-        (with-advice (('delete-file :override 'ignore)
-                      ((if cancel 'save-buffer nil) :override 'ignore)
+        (with-advice (((if cancel 'save-buffer nil) :override 'ignore)
                       ('kill-buffer
                           :filter-return
                           (lambda (killed)
