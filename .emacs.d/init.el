@@ -383,6 +383,9 @@
 (defmacro setq-buffer-local (&rest symbol-value-pairs)
     `(apply-split setq-buffer-local-1 ,symbol-value-pairs 2))
 
+(when (<= emacs-major-version 30)
+    (defalias 'setq-buffer-local 'setq-local))
+
 
 (defmacro setq-if-nil-1 (symbol value)
     `(if ,symbol
